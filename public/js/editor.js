@@ -56,6 +56,7 @@ function showResults({ results, logs, error }) {
     statusLine.textContent = passed + " of " + rows.length + " tests passed.";
     if (passed === rows.length) {
         statusLine.className = "pass";
+        saveCompletion();
     }
 }
 

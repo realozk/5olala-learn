@@ -14,9 +14,7 @@ function e(string $text): string
 {
     return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 }
-$completed = [];
-$reward = 10;
-$passed = in_array($id, $completed, true);
+require __DIR__ . '/../includes/progress.php';
 
 function icon(string $name): string
 {
@@ -29,9 +27,11 @@ function icon(string $name): string
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($lesson['title']) ?> | 5olala Learn</title>
+    <link rel="icon" href="assets/mark.svg">
     <link rel="stylesheet" href="css/lesson.css">
     <script src="js/highlight.js" defer></script>
     <script src="js/editor.js" defer></script>
+    <script src="js/progress.js" defer></script>
 </head>
 <body>
     <a class="skip" href="#code">Skip to editor</a>
@@ -39,19 +39,26 @@ function icon(string $name): string
         <div class="container bar">
             <span class="brand"><?= icon('mark') ?>5olala<span>Learn</span></span>
             <span class="course">JavaScript Basics <span>/</span> Functions</span>
-            <span id="xp" title="Points in this session"><?= icon('bolt') ?><span><?= count($completed) * $reward ?> XP</span></span>
+            <span id="xp" title="Points in this session"><?= icon('bolt') ?><span><?= $completed * $reward ?> XP</span></span>
             <details class="lessons">
                 <summary><?= icon('list') ?>Lessons<?= icon('down') ?></summary>
                 <nav aria-label="JavaScript Basics lessons">
                     <?php foreach ($lessons as $number => $item): ?>
-                        <a href="lesson.php?id=<?= $number ?>" <?= $number === $id ? 'aria-current="page"' : '' ?>>
-                            <?= $number ?>. <?= e($item['title']) ?>
-                        </a>
+                        <?php if ($number <= $completed + 1): ?>
+                            <a href="lesson.php?id=<?= $number ?>" <?= $number === $id ? 'aria-current="page"' : '' ?>>
+                                <?= $number ?>. <?= e($item['title']) ?>
+                            </a>
+                        <?php else: ?>
+                            <span data-id="<?= $number ?>" title="Complete the previous lesson first">
+                                <?= $number ?>. <?= e($item['title']) ?><?= icon('lock') ?>
+                            </span>
+                        <?php endif; ?>
                     <?php endforeach; ?>
                 </nav>
             </details>
         </div>
     </header>
+    <noscript>Enable JavaScript to run the exercises.</noscript>
     <main class="container">
         <article>
             <div class="meta">
@@ -110,11 +117,16 @@ function icon(string $name): string
                 <pre id="console" hidden></pre>
             </div>
             <div class="continue">
-                <a id="next" aria-disabled="true"><?= icon('lock') ?>Next lesson</a>
+                <a id="next" role="link" aria-disabled="true"><?= icon('lock') ?><span>Next lesson</span></a>
             </div>
         </section>
     </main>
     <script type="application/json" id="exercise"><?= json_encode([
+        'id' => $id,
+        'total' => count($lessons),
+        'completed' => $completed,
+        'xp' => $completed * $reward,
+        'csrf' => $_SESSION['csrf'],
         'name' => $name,
         'tests' => $lesson['tests'],
     ], JSON_HEX_TAG) ?></script>
