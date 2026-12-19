@@ -40,7 +40,7 @@ $navLinks = array_merge($navLinks, $navUser === null ? ['login', 'register'] : [
                         <!-- Logging out changes data, so it is a POST form, not a link. -->
                         <form class="logout-form" method="post" action="logout.php">
                             <?= csrf_field() ?>
-                            <button class="link-button" type="submit">Log out</button>
+                            <button class="link-button" type="submit">Log out<?= local_demo_enabled() ? ' (demo)' : '' ?></button>
                         </form>
                     </li>
                     <li><span class="badge badge-xp" id="xp"><?= icon('bolt') ?><span><?= e($navXp) ?> XP</span></span></li>
