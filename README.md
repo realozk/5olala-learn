@@ -1,5 +1,24 @@
 # 5olala Learn
 
+## Run the whole site (skeleton)
+
+All ten pages run on the shared skeleton in `includes/`. Until Step 5 the
+queries in `includes/queries/` are stubs (`// STUB`) that return sample data,
+so you need the config file but not a database yet.
+
+1. Copy `includes/db.local.example.php` to `includes/db.local.php`. Git ignores this copy, so your password stays on your computer.
+2. Start PHP from the repository folder. Use a PHP with `pdo_mysql` and `mbstring`, for example XAMPP's:
+
+   ```sh
+   C:\xampp\php\php.exe -S 127.0.0.1:8196 -t public
+   ```
+
+3. Open <http://127.0.0.1:8196/index.php>.
+
+Once the real queries land, also create a database called `5olala` and import `sql/schema.sql`, then `sql/seed.sql`, in phpMyAdmin.
+
+The rest of this README describes Omar's Lesson page milestone.
+
 A beginner JavaScript course built with HTML, CSS, vanilla JavaScript and PHP.
 This first milestone covers **one Lesson page** with three exercises. The same
 template loads addition, multiplication or averages from the lesson ID.
