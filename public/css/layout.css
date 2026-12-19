@@ -1,0 +1,209 @@
+/* Page shell: container, site header, main navigation, footer site map and grids. */
+.container {
+    width: min(90%, 1280px);
+    margin-inline: auto;
+}
+
+/* Site header */
+.site-header {
+    border-bottom: 1px solid var(--line);
+}
+
+.bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 76px;
+    gap: 12px 24px;
+    padding-block: 12px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.brand:hover {
+    color: var(--text);
+}
+
+.brand span {
+    color: var(--accent);
+    margin-left: 5px;
+}
+
+.brand .icon {
+    width: 35px;
+    height: 32px;
+    color: var(--accent);
+    margin-right: 11px;
+}
+
+/* Main horizontal navigation */
+.site-nav {
+    margin-left: auto;
+}
+
+.site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.site-nav a,
+.site-nav .link-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--muted);
+    text-decoration: none;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.site-nav a:hover,
+.site-nav .link-button:hover {
+    color: var(--accent);
+    background: var(--raised);
+}
+
+/* Show the active page with both background and underline, not colour alone. */
+.site-nav a[aria-current="page"] {
+    color: var(--accent);
+    background: var(--raised);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.logout-form {
+    margin: 0;
+    display: inline-flex;
+}
+
+/* Main content grows so the footer sits at the bottom on short pages. */
+main {
+    flex: 1 0 auto;
+    padding-block: clamp(28px, 5vh, 56px);
+}
+
+/* Shared responsive page grids */
+.grid {
+    display: grid;
+    gap: var(--gap);
+}
+
+.grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Site footer and ten-page site map */
+.site-footer {
+    margin-top: auto;
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+    padding-block: 28px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.site-map {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+}
+
+.site-map a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.site-map a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.site-map a[aria-current="page"] {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.footer-note {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Breakpoints from CONTRACT section 9 */
+@media (max-width: 950px) {
+    .container {
+        max-width: 720px;
+    }
+
+    .site-nav {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .grid-2,
+    .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        width: 92%;
+    }
+
+    .bar {
+        gap: 8px 12px;
+        min-height: 64px;
+        padding-block: 10px;
+    }
+
+    .brand {
+        font-size: 18px;
+    }
+
+    .brand .icon {
+        width: 26px;
+        height: 24px;
+        margin-right: 6px;
+    }
+
+    .site-nav a,
+    .site-nav .link-button {
+        font-size: 13px;
+        padding: 6px 8px;
+    }
+
+    main {
+        padding-block: 20px 30px;
+    }
+}

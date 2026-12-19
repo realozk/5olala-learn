@@ -1,0 +1,823 @@
+/* Lesson page styles. Every selector starts with .page-lesson so rules never
+   leak onto other pages. All colours come from tokens in base.css. */
+
+/* Scoped lesson buttons, summaries and the Next link.
+   Keep button resets inside .editor and .output so shared .btn controls
+   (like quiz and reading submit buttons) keep their components.css styling. */
+.page-lesson .editor button,
+.page-lesson .output button,
+.page-lesson .lessons summary,
+.page-lesson .hint summary,
+.page-lesson #next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    cursor: pointer;
+}
+
+.page-lesson .editor button,
+.page-lesson .output button,
+.page-lesson #next {
+    background: transparent;
+    color: var(--muted);
+    padding: 0;
+    border: 0;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.page-lesson .editor button:hover,
+.page-lesson .output button:hover,
+.page-lesson .lessons summary:hover,
+.page-lesson .hint summary:hover {
+    color: var(--accent);
+}
+
+.page-lesson .editor button:disabled,
+.page-lesson .output button:disabled,
+.page-lesson #next[aria-disabled] {
+    cursor: default;
+}
+
+.page-lesson .lessons summary,
+.page-lesson .hint summary {
+    list-style: none;
+    font-weight: 600;
+}
+
+.page-lesson details[open] summary .icon:last-child {
+    transform: rotate(180deg);
+}
+
+/* Lesson sub-bar: course breadcrumb and course-outline dropdown */
+.page-lesson main {
+    padding-block: clamp(24px, 4vh, 48px);
+}
+
+.page-lesson .lesson-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    padding-bottom: 18px;
+    margin-bottom: clamp(24px, 4vh, 40px);
+    border-bottom: 1px solid var(--line);
+}
+
+.page-lesson .course {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-soft);
+}
+
+.page-lesson .course a {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.page-lesson .course a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.page-lesson .course span {
+    color: var(--muted);
+    margin: 0 8px;
+}
+
+.page-lesson .lessons {
+    position: relative;
+    display: flex;
+}
+
+.page-lesson .lessons summary {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.page-lesson .lessons .icon:last-child {
+    width: 15px;
+}
+
+.page-lesson .lessons nav {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(320px, 88vw);
+    max-height: 70vh;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--raised);
+    padding: 6px;
+    z-index: 2;
+    box-shadow: 0 12px 32px var(--shadow);
+}
+
+.page-lesson .lessons .chapter-heading {
+    margin: 10px 10px 4px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.page-lesson .lessons .chapter-heading:first-child {
+    margin-top: 4px;
+}
+
+.page-lesson .lessons nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page-lesson .lessons nav a,
+.page-lesson .lessons nav .lesson-locked {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.page-lesson .lessons nav a {
+    color: var(--text);
+}
+
+.page-lesson .lessons nav a:hover,
+.page-lesson .lessons nav a[aria-current="page"] {
+    background: var(--line);
+    color: var(--accent);
+}
+
+.page-lesson .lessons nav .lesson-locked {
+    color: var(--muted);
+}
+
+.page-lesson .lessons .lesson-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.page-lesson .lessons .lesson-done {
+    color: var(--accent);
+}
+
+.page-lesson .lessons .lesson-state .icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Instructions on the left, workspace on the right */
+.page-lesson .lesson-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: clamp(36px, 5vw, 78px);
+}
+
+.page-lesson article {
+    padding-top: 7px;
+}
+
+.page-lesson .meta {
+    display: flex;
+    align-items: center;
+    color: var(--accent);
+    font: 600 13px var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    gap: 16px;
+}
+
+.page-lesson #reward {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    padding: 5px 9px;
+    font-size: 12px;
+    letter-spacing: 0;
+    gap: 4px;
+}
+
+.page-lesson #reward .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.page-lesson article h1 {
+    font-size: clamp(34px, 3.2vw, 48px);
+    letter-spacing: -0.043em;
+    line-height: 1.12;
+    margin: 19px 0 17px;
+}
+
+.page-lesson article p {
+    margin: 0;
+    color: var(--text-soft);
+    font-size: 17px;
+    line-height: 1.68;
+}
+
+/* Function input/output diagram */
+.page-lesson figure {
+    margin: 26px 0 31px;
+    background-color: var(--well);
+    background-image: radial-gradient(var(--line-strong) 0.8px, transparent 1px);
+    background-size: 14px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+}
+
+.page-lesson figure svg {
+    display: block;
+    width: 100%;
+    max-height: 172px;
+}
+
+.page-lesson figure rect {
+    fill: var(--surface);
+    stroke: var(--line-strong);
+    stroke-width: 1.5;
+}
+
+.page-lesson .wire {
+    stroke: var(--muted);
+    stroke-width: 2;
+    fill: none;
+}
+
+.page-lesson figure .function {
+    fill: var(--accent-bg);
+    stroke: var(--accent);
+}
+
+.page-lesson figure text {
+    font: 600 18px var(--mono);
+    text-anchor: middle;
+    fill: var(--text);
+}
+
+.page-lesson figure .name {
+    fill: var(--accent);
+    font-size: 16px;
+}
+
+.page-lesson article h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 24px 0 10px;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+.page-lesson article h2 .icon {
+    color: var(--accent);
+    width: 22px;
+    height: 22px;
+}
+
+.page-lesson .hint {
+    margin-top: 24px;
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+}
+
+.page-lesson .hint summary {
+    display: flex;
+    justify-content: flex-start;
+    font-size: 15px;
+}
+
+.page-lesson .hint .icon:first-child {
+    color: var(--accent);
+}
+
+.page-lesson .hint .icon:last-child {
+    margin-left: auto;
+}
+
+.page-lesson .hint p {
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* Code editor */
+.page-lesson .editor,
+.page-lesson .output {
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.page-lesson .toolbar,
+.page-lesson .views {
+    display: flex;
+    align-items: center;
+    height: 51px;
+    background: var(--raised);
+    border-bottom: 1px solid var(--line);
+    padding-inline: 20px;
+    gap: 20px;
+}
+
+.page-lesson .toolbar label {
+    display: flex;
+    align-items: center;
+    margin-right: auto;
+    gap: 11px;
+    font: 14px var(--mono);
+}
+
+.page-lesson .js-badge {
+    font: bold 11px/1 Arial, sans-serif;
+    background: var(--js-bg);
+    color: var(--page);
+    border-radius: 2px;
+    padding: 6px 2px 2px 4px;
+}
+
+.page-lesson #expand {
+    border-left: 1px solid var(--line-strong);
+    padding-left: 19px;
+    height: 22px;
+}
+
+.page-lesson .source {
+    display: flex;
+    position: relative;
+    height: clamp(220px, 29vh, 330px);
+    background: var(--well);
+}
+
+.page-lesson .source:focus-within {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.page-lesson #lines,
+.page-lesson #code,
+.page-lesson #highlight {
+    margin: 0;
+    font: 15px/1.85 var(--mono);
+    padding-block: 20px;
+    tab-size: 2;
+    white-space: pre;
+}
+
+.page-lesson #lines {
+    flex: none;
+    width: 54px;
+    padding-right: 15px;
+    text-align: right;
+    color: var(--muted);
+    user-select: none;
+    overflow: hidden;
+}
+
+.page-lesson #code,
+.page-lesson #highlight {
+    padding-inline: 8px 18px;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    overflow: auto;
+}
+
+.page-lesson #code {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+    resize: none;
+}
+
+.page-lesson .actions {
+    display: flex;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    justify-content: space-between;
+    padding: 13px 18px;
+}
+
+.page-lesson .actions small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.page-lesson #run {
+    min-height: 44px;
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.page-lesson #run:hover {
+    background: var(--accent-hover);
+    color: var(--accent-ink);
+}
+
+.page-lesson #run:disabled {
+    opacity: 0.65;
+}
+
+/* Results */
+.page-lesson .output {
+    margin-top: 18px;
+}
+
+.page-lesson .views {
+    gap: 26px;
+}
+
+.page-lesson .views button {
+    height: 100%;
+    position: relative;
+}
+
+.page-lesson .views [aria-pressed="true"] {
+    color: var(--text);
+}
+
+.page-lesson .views [aria-pressed="true"]::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    width: 100%;
+    height: 2px;
+    background: var(--accent);
+}
+
+.page-lesson #count {
+    background: var(--surface);
+    font: 12px var(--mono);
+    border-radius: 4px;
+    padding: 3px 6px;
+}
+
+.page-lesson #status {
+    margin: 0;
+}
+
+.page-lesson #status:not(:empty) {
+    padding: 13px 20px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.page-lesson #tests {
+    border-collapse: collapse;
+    width: calc(100% - 40px);
+    margin: 5px 20px;
+    font-size: 14px;
+}
+
+.page-lesson #tests tr + tr {
+    border-top: 1px solid var(--line);
+}
+
+.page-lesson #tests th,
+.page-lesson #tests td {
+    font-weight: 400;
+    padding: 12px 0;
+}
+
+.page-lesson #tests th {
+    text-align: left;
+}
+
+.page-lesson #tests th::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    margin-right: 12px;
+}
+
+.page-lesson #tests td {
+    text-align: right;
+    color: var(--muted);
+}
+
+.page-lesson #tests td code {
+    color: var(--text);
+    padding-left: 5px;
+}
+
+.page-lesson #console {
+    margin: 0;
+    padding: 18px 20px;
+    font-size: 14px;
+    color: var(--text-soft);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    min-height: 150px;
+    max-height: 300px;
+    overflow: auto;
+}
+
+.page-lesson .actual {
+    overflow-wrap: anywhere;
+    max-width: 100px;
+}
+
+.page-lesson .continue {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+.page-lesson #next {
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: 7px;
+    padding: 10px 16px;
+}
+
+.page-lesson .pass,
+.page-lesson .pass .actual,
+.page-lesson #next[href] {
+    color: var(--accent);
+}
+
+.page-lesson .fail,
+.page-lesson .fail .actual {
+    color: var(--danger);
+}
+
+.page-lesson .pass th::before,
+.page-lesson .fail th::before {
+    background: currentColor;
+    border-color: currentColor;
+}
+
+/* Syntax colors sit behind the real textarea. Keep the caret and selection visible. */
+.page-lesson #highlight {
+    position: absolute;
+    inset: 0 0 0 54px;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.page-lesson #code.colored {
+    color: transparent;
+    caret-color: var(--text);
+}
+
+.page-lesson #code::selection {
+    background: var(--code-selection);
+    color: var(--text);
+}
+
+.page-lesson .keyword {
+    color: var(--syn-keyword);
+}
+
+.page-lesson .call {
+    color: var(--syn-call);
+}
+
+.page-lesson .number {
+    color: var(--syn-number);
+}
+
+.page-lesson .comment {
+    color: var(--syn-comment);
+}
+
+.page-lesson .string {
+    color: var(--syn-string);
+}
+
+/* Quiz and reading cards */
+.page-lesson .quiz-card,
+.page-lesson .reading-card {
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    padding: 24px;
+}
+
+.page-lesson .quiz-fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.page-lesson .quiz-fieldset legend {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 16px;
+    line-height: 1.35;
+}
+
+.page-lesson .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.page-lesson .quiz-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--well);
+    color: var(--text);
+    cursor: pointer;
+}
+
+.page-lesson .quiz-option:hover {
+    border-color: var(--accent);
+}
+
+.page-lesson .quiz-option input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: var(--accent);
+    flex: none;
+}
+
+.page-lesson .quiz-card .field-error:not(:empty) {
+    margin-top: 14px;
+}
+
+.page-lesson .quiz-explain:not(:empty) {
+    margin: 14px 0 0;
+    padding: 12px 14px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 15px;
+}
+
+.page-lesson .reading-card p {
+    margin: 0 0 16px;
+    color: var(--text-soft);
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.page-lesson .reading-card #status:not(:empty) {
+    padding: 0;
+    margin: 12px 0 0;
+}
+
+.page-lesson .code-example {
+    margin: 20px 0;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--well);
+    overflow: hidden;
+}
+
+.page-lesson .code-example .example-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font: 14px var(--mono);
+    color: var(--text);
+}
+
+.page-lesson .code-example pre {
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+/* Expanded workspace mode */
+.page-lesson.expanded article {
+    display: none;
+}
+
+.page-lesson.expanded .lesson-layout {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.page-lesson.expanded .source {
+    height: 49vh;
+}
+
+@media (max-width: 950px) {
+    .page-lesson .lesson-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .page-lesson .lessons summary {
+        font-size: 13px;
+        gap: 6px;
+        padding: 7px 10px;
+    }
+
+    .page-lesson .lessons nav {
+        width: min(290px, 90vw);
+    }
+
+    .page-lesson .lesson-layout {
+        gap: 24px;
+    }
+
+    .page-lesson article p {
+        font-size: 16px;
+    }
+
+    .page-lesson .toolbar,
+    .page-lesson .views {
+        gap: 14px;
+        padding-inline: 12px;
+    }
+
+    .page-lesson #expand {
+        padding-left: 12px;
+    }
+
+    .page-lesson #lines,
+    .page-lesson #code,
+    .page-lesson #highlight {
+        font-size: 13px;
+    }
+
+    .page-lesson #lines {
+        width: 30px;
+        padding-right: 6px;
+    }
+
+    .page-lesson #highlight {
+        left: 30px;
+    }
+
+    .page-lesson .actions {
+        padding: 10px;
+    }
+
+    .page-lesson .actions small {
+        font-size: 12px;
+    }
+
+    .page-lesson #shortcut {
+        max-width: 140px;
+    }
+
+    .page-lesson #run {
+        padding: 9px 12px;
+    }
+
+    .page-lesson #tests {
+        width: calc(100% - 20px);
+        margin-inline: 10px;
+        font-size: 12px;
+    }
+
+    .page-lesson #tests th::before {
+        margin-right: 5px;
+    }
+
+    .page-lesson #tests td code {
+        padding: 0;
+    }
+}
+
+@media (forced-colors: active) {
+    .page-lesson #code.colored {
+        color: CanvasText;
+    }
+
+    .page-lesson #highlight {
+        display: none;
+    }
+}
