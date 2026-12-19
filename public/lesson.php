@@ -14,6 +14,14 @@ function e(string $text): string
 {
     return htmlspecialchars($text, ENT_QUOTES, 'UTF-8');
 }
+$completed = [];
+$reward = 10;
+$passed = in_array($id, $completed, true);
+
+function icon(string $name): string
+{
+    return '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#' . e($name) . '"></use></svg>';
+}
 ?>
 <!doctype html>
 <html lang="en">
@@ -21,36 +29,86 @@ function e(string $text): string
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($lesson['title']) ?> | 5olala Learn</title>
+    <link rel="stylesheet" href="css/lesson.css">
 </head>
 <body>
-    <header>5olala Learn / JavaScript Basics / Functions</header>
-    <main>
+    <a class="skip" href="#code">Skip to editor</a>
+    <header class="site-header">
+        <div class="container bar">
+            <span class="brand"><?= icon('mark') ?>5olala<span>Learn</span></span>
+            <span class="course">JavaScript Basics <span>/</span> Functions</span>
+            <span id="xp" title="Points in this session"><?= icon('bolt') ?><span><?= count($completed) * $reward ?> XP</span></span>
+            <details class="lessons">
+                <summary><?= icon('list') ?>Lessons<?= icon('down') ?></summary>
+                <nav aria-label="JavaScript Basics lessons">
+                    <?php foreach ($lessons as $number => $item): ?>
+                        <a href="lesson.php?id=<?= $number ?>" <?= $number === $id ? 'aria-current="page"' : '' ?>>
+                            <?= $number ?>. <?= e($item['title']) ?>
+                        </a>
+                    <?php endforeach; ?>
+                </nav>
+            </details>
+        </div>
+    </header>
+    <main class="container">
         <article>
-            <p>Lesson <?= $id ?> of <?= count($lessons) ?></p>
+            <div class="meta">
+                Lesson <?= sprintf('%02d', $id) ?> / <?= sprintf('%02d', count($lessons)) ?>
+                <span id="reward"><?= icon('bolt') ?>+<?= $reward ?> XP</span>
+            </div>
             <h1><?= e($lesson['title']) ?></h1>
             <p><?= e($lesson['intro']) ?></p>
-            <p>Example: <code><?= e($name) ?>(<?= $a ?>, <?= $b ?>)</code> returns <?= $result ?>.</p>
-            <h2>Your task</h2>
-            <p>Complete <code><?= e($name) ?>(a, b)</code> to <?= e($lesson['task']) ?>.</p>
-            <details>
-                <summary>Show hint</summary>
+            <?php require __DIR__ . '/../includes/diagram.php'; ?>
+            <h2><?= icon('target') ?>Your task</h2>
+            <p>Complete <code><?= e($name) ?>(a, b)</code> to <?= e($lesson['task']) ?>.
+                Replace <code>0</code> on line 3, then select <strong>Run code</strong> to check your answer.</p>
+            <details class="hint">
+                <summary><?= icon('hint') ?>Hint<?= icon('down') ?></summary>
                 <p><?= e($lesson['hint']) ?></p>
             </details>
         </article>
 
-        <section aria-label="Code workspace">
-            <label for="code">solution.js</label>
-            <textarea id="code" rows="9" cols="48" spellcheck="false"><?= e($starter) ?></textarea>
-            <button type="button" id="run" disabled>Run code</button>
-            <h2>Tests</h2>
-            <table>
-                <thead><tr><th>Call</th><th>Expected</th></tr></thead>
-                <tbody>
-                    <?php foreach ($lesson['tests'] as [$x, $y, $expected]): ?>
-                        <tr><td><?= e($name) ?>(<?= $x ?>, <?= $y ?>)</td><td><?= $expected ?></td></tr>
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+        <section class="workspace" aria-label="Code workspace">
+            <div class="editor">
+                <div class="toolbar">
+                    <label for="code"><span class="js-badge">JS</span>solution.js</label>
+                    <button type="button" id="reset" title="Restore starter code"><?= icon('reset') ?>Reset</button>
+                    <button type="button" id="expand" aria-label="Expand workspace" aria-pressed="false" title="Expand workspace"><?= icon('expand') ?></button>
+                </div>
+                <div class="source">
+                    <pre id="lines" aria-hidden="true">1&#10;2&#10;3&#10;4&#10;5&#10;6</pre>
+                    <textarea id="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"
+                        aria-describedby="shortcut" aria-label="JavaScript code in solution.js"><?= e($starter) ?></textarea>
+                </div>
+                <div class="actions">
+                    <small id="shortcut">Tab to leave the editor</small>
+                    <button type="button" id="run" disabled><?= icon('play') ?>Run code</button>
+                </div>
+            </div>
+
+            <div class="output">
+                <div class="views">
+                    <button id="tests-view" aria-pressed="true" aria-controls="tests"><?= icon('tests') ?>Test cases <span id="count"><?= count($lesson['tests']) ?></span></button>
+                    <button id="console-view" aria-pressed="false" aria-controls="console"><?= icon('console') ?>Console</button>
+                </div>
+                <p id="status" role="status"></p>
+                <table id="tests" aria-label="Function tests">
+                    <thead class="sr-only"><tr><th>Function call</th><th>Actual</th><th>Expected</th></tr></thead>
+                    <tbody>
+                        <?php foreach ($lesson['tests'] as [$x, $y, $expected]): ?>
+                            <tr>
+                                <th scope="row"><code><?= e($name) ?>(<?= $x ?>, <?= $y ?>)</code></th>
+                                <td class="actual"></td>
+                                <td>Expected <code><?= $expected ?></code></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+                <pre id="console" hidden></pre>
+            </div>
+            <div class="continue">
+                <a id="next" aria-disabled="true"><?= icon('lock') ?>Next lesson</a>
+            </div>
         </section>
     </main>
 </body>

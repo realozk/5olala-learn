@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="mark" viewBox="0 0 36 32">
+    <path stroke-width="3.8" d="m10 7-8 9 8 9M26 7l8 9-8 9M21 3l-6 26"/>
+  </symbol>
+  <symbol id="list" viewBox="0 0 24 24">
+    <path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/>
+  </symbol>
+  <symbol id="bolt" viewBox="0 0 24 24">
+    <path fill="currentColor" d="M14 2 4 14h7l-1 8 10-12h-7z"/>
+  </symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24">
+    <circle cx="11" cy="13" r="9"/><circle cx="11" cy="13" r="4.5"/>
+    <path d="m11 13 9-9m-3 3V4l3-3v3h3l-3 3z"/>
+  </symbol>
+  <symbol id="hint" viewBox="0 0 24 24">
+    <path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9zM10 21h4"/>
+  </symbol>
+  <symbol id="reset" viewBox="0 0 24 24">
+    <path d="M3 10a9 9 0 1 1 2.3 8M3 4v6h6"/>
+  </symbol>
+  <symbol id="expand" viewBox="0 0 24 24">
+    <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>
+  </symbol>
+  <symbol id="shrink" viewBox="0 0 24 24"><path d="M3 9h6V3m6 0v6h6m0 6h-6v6m-6 0v-6H3"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l14-8z"/></symbol>
+  <symbol id="tests" viewBox="0 0 24 24">
+    <path d="M8 3h8M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/>
+  </symbol>
+  <symbol id="console" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24">
+    <rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+</svg>
