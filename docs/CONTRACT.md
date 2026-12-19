@@ -2,8 +2,6 @@
 
 This file is the single agreement between the five of us. If code and this file disagree, the code is wrong. If this file is wrong, propose a change to Mazen; he updates the file and the changelog at the bottom, then the code follows.
 
-Commit it to the repository as `docs/CONTRACT.md`.
-
 ## 1. Product in one paragraph
 
 5olala Learn teaches beginners JavaScript. Every lesson is short, and most end with code you write and run in the browser. The code runs in a Web Worker against test cases; passing earns XP, unlocks the next lesson and keeps your daily streak. Courses are split into chapters, chapters into lessons. Lessons are one of three types: `reading`, `quiz` or `code`.
