@@ -38,7 +38,7 @@ Shared files have one owner each. Anyone may propose a change to a shared file, 
 | `public/css/base.css`, `layout.css`, `components.css` | Omar (extracts them from `lesson.css`) | Design tokens and components, section 9 |
 | `public/worker.php`, `includes/runner.worker.js` | Omar | Code runner, section 7.3 |
 | `public/assets/icons.svg` | Omar | Anyone may add a symbol through a PR |
-| `docs/CONTRACT.md`, `README.md`, deployment | Mazen | |
+| `docs/CONTRACT.md`, `README.md`, the submission zip | Mazen | |
 
 Each member also adds CSS or JavaScript to at least one page they don't own, as the course brief requires. Record it in the work-division table of the report.
 
@@ -67,7 +67,7 @@ sql/schema.sql  sql/seed.sql
 docs/CONTRACT.md  docs/test-record.md
 ```
 
-If the host only allows one folder (many free hosts serve only `htdocs`), upload `includes/` and `sql/` inside it and put an `.htaccess` file containing `Require all denied` in each.
+If a server is ever pointed at the project folder instead of `public/`, the `.htaccess` files in `includes/` and `sql/` (containing `Require all denied`) keep those folders private.
 
 Naming: files and CSS classes are `lowercase-with-hyphens`; PHP functions are `snake_case`; JavaScript is `camelCase`; database tables are plural `snake_case`.
 
@@ -479,11 +479,11 @@ return ['host' => '127.0.0.1', 'port' => 3306, 'name' => '5olala',
         'user' => 'root', 'pass' => '', 'debug' => true];
 ```
 
-`debug` true shows PHP errors; on the hosted site it is false and errors go to the log, while the user sees the 500 page.
+`debug` true shows PHP errors. With `debug` false, errors go to the log and the user sees the 500 page; test this once before submission.
 
-**Hosted (Mazen):** a free PHP + MySQL host, chosen and tested in the first phase with one page that connects to the database. Upload through FTP, import the SQL through phpMyAdmin, and check `api/complete.php` works there. Free hosts sometimes inject their own scripts or banners; check the W3C result on the hosted copy before submitting.
+**No hosting.** The course accepts "the site, as a link or an archive" (Lab 8), so we submit an archive and do not host the site.
 
-**Submission:** the hosted link plus a zip of the project including `sql/` and a README with the run steps and the demo login.
+**Submission (Mazen):** a zip of the project including `sql/` and a README with the run steps and the demo login, without `includes/db.local.php`. Before zipping, unzip a fresh copy on a clean machine and set it up by following only the README; the grader will do exactly that.
 
 ## 13. How we work
 
@@ -494,13 +494,14 @@ return ['host' => '127.0.0.1', 'port' => 3306, 'name' => '5olala',
 
 ### Order of work
 
-1. **Skeleton** — Mazen: `bootstrap`, helpers, auth, CSRF, header, footer, error page, schema, stub queries, hosting test. Omar: split `lesson.css` into `base`, `layout`, `components` and `pages/lesson.css`. Everyone else: write the page's content and HTML structure on paper or in plain HTML.
+1. **Skeleton** — Mazen: `bootstrap`, helpers, auth, CSRF, header, footer, error page, schema, stub queries. Omar: split `lesson.css` into `base`, `layout`, `components` and `pages/lesson.css`. Everyone else: write the page's content and HTML structure on paper or in plain HTML.
 2. **Pages on stubs** — all ten pages exist, linked, with real markup and CSS, using the stub data. Every link lands on a real page.
 3. **Interaction and validation** — each page's JavaScript and both client and server validation.
-4. **Real data** — stubs replaced with SQL, seed data loaded, everything re-tested on the hosted copy.
+4. **Real data** — stubs replaced with SQL, seed data loaded, everything re-tested on a fresh copy set up from the README.
 5. **Freeze and test** — no new features. Fill the test record, validate, screenshot, write the report.
 6. **Presentation** — each member rehearses explaining their own two pages.
 
 ## Changelog
 
 - v1 — first version.
+- v2 (19 Dec 2026) — no hosting: Lab 8 accepts the site as a link or an archive, so we submit a zip. Section 12 rewritten; sections 2, 3 and 13 no longer mention the hosted copy.

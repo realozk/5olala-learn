@@ -14,7 +14,7 @@ if (!is_file($localConfigFile)) {
 define('DB_CONFIG', require $localConfigFile);
 define('DEBUG', (bool) (DB_CONFIG['debug'] ?? false));
 
-// While debugging we want to see errors; on the hosted site they go to the log only.
+// While debugging we want to see errors; with debug off they go to the log only.
 error_reporting(E_ALL);
 ini_set('display_errors', DEBUG ? '1' : '0');
 ini_set('log_errors', '1');
@@ -67,7 +67,7 @@ require __DIR__ . '/queries/progress.php';
 require __DIR__ . '/queries/users.php';
 require __DIR__ . '/queries/messages.php';
 
-// 6. On the hosted site, an unexpected error is logged and the visitor sees
+// 6. With debug off, an unexpected error is logged and the visitor sees
 // a plain 500 page with no details. While debugging, PHP shows the full error.
 if (!DEBUG) {
     set_exception_handler(function (Throwable $error): void {
