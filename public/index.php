@@ -1,4 +1,4 @@
-
+```php
 <?php
 // PLACEHOLDER from the skeleton: replace the main content with the real page.
 require __DIR__ . '/../includes/bootstrap.php';
@@ -44,117 +44,127 @@ require __DIR__ . '/../includes/header.php';
         </div>
     </section>
 
+    <section class="home-try" aria-labelledby="try-heading">
+        <h2 id="try-heading">Try JavaScript</h2>
 
-<section class="home-try" aria-labelledby="try-heading">
-    <h2 id="try-heading">Try JavaScript</h2>
+        <p>Write a function and run it to see the result.</p>
 
-    <p>Write a function and run it to see the result.</p>
-
-    <label for="demo-code">Your JavaScript code</label>
-    <textarea id="demo-code" rows="5" spellcheck="false">function add(a, b) {
+        <label for="demo-code">Your JavaScript code</label>
+        <textarea id="demo-code" rows="5" spellcheck="false">function add(a, b) {
         return a + b;
 }</textarea>
 
-    <button class="btn btn-primary" id="demo-run" type="button">
-        Run code
-    </button>
+        <button class="btn btn-primary" id="demo-run" type="button">
+            Run code
+        </button>
 
-    <p id="demo-status" role="status" aria-live="polite">
-        Ready to run your code.
-    </p>
+        <p id="demo-status" role="status" aria-live="polite">
+            Ready to run your code.
+        </p>
 
-    <noscript>
-        <p>JavaScript is required to run this example.</p>
-        <pre><code>function add(a, b) {
+        <noscript>
+            <p>JavaScript is required to run this example.</p>
+            <pre><code>function add(a, b) {
     return a + b;
 }</code></pre>
-    </noscript>
-</section>
+        </noscript>
+    </section>
 
+    <section class="home-featured" aria-labelledby="featured-heading">
+        <h2 id="featured-heading">Featured courses</h2>
 
+        <ul class="home-course-list">
+            <?php foreach (array_slice($courses, 0, 3) as $course): ?>
+                <?php
+                $chapters = course_outline(
+                    (int) $course['id'],
+                    $user['id'] ?? null
+                );
+                ?>
 
+                <li class="card">
+                    <h3>
+                        <a href="course.php?id=<?= e($course['id']) ?>">
+                            <?= e($course['title']) ?>
+                        </a>
+                    </h3>
 
-<section class="home-featured" aria-labelledby="featured-heading">
-    <h2 id="featured-heading">Featured courses</h2>
+                    <span class="badge">
+                        <?= e(ucfirst($course['level'])) ?>
+                    </span>
 
-    <ul class="home-course-list">
-        <?php foreach (array_slice($courses, 0, 3) as $course): ?>
-            <?php
-            $chapters = course_outline(
-                (int) $course['id'],
-                $user['id'] ?? null
-            );
-            ?>
+                    <p><?= e($course['lesson_count']) ?> lessons</p>
 
-            <li class="card">
-                <h3>
-                    <a href="course.php?id=<?= e($course['id']) ?>">
-                        <?= e($course['title']) ?>
-                    </a>
-                </h3>
+                    <div class="home-outline">
+                        <h4>Course outline</h4>
 
-                <span class="badge">
-                    <?= e(ucfirst($course['level'])) ?>
-                </span>
+                        <?php foreach ($chapters as $chapter): ?>
+                            <?php
+                            $lessonCount = count($chapter['lessons']);
+                            $chapterXp = 0;
 
-                <p><?= e($course['lesson_count']) ?> lessons</p>
+                            foreach ($chapter['lessons'] as $lesson) {
+                                $chapterXp += $lesson['xp_reward'];
+                            }
+                            ?>
 
-                <div class="home-outline">
-                    <h4>Course outline</h4>
+                            <div class="home-chapter">
+                                <strong><?= e($chapter['title']) ?></strong>
 
-                    <?php foreach ($chapters as $chapter): ?>
-                        <?php
-                        $lessonCount = count($chapter['lessons']);
-                        $chapterXp = 0;
+                                <p>
+                                    <?= e($lessonCount) ?>
+                                    <?= $lessonCount === 1 ? 'lesson' : 'lessons' ?>
+                                    · <?= e($chapterXp) ?> XP
+                                </p>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    </section>
 
-                        foreach ($chapter['lessons'] as $lesson) {
-                            $chapterXp += $lesson['xp_reward'];
-                        }
-                        ?>
+    <section class="home-how" aria-labelledby="how-heading">
+        <h2 id="how-heading">How a lesson works</h2>
 
-                        <div class="home-chapter">
-                            <strong><?= e($chapter['title']) ?></strong>
+        <p class="home-how-intro">
+            Learn JavaScript step by step through explanations,
+            coding practice, and lesson challenges.
+        </p>
 
-                            <p>
-                                <?= e($lessonCount) ?>
-                                <?= $lessonCount === 1 ? 'lesson' : 'lessons' ?>
-                                · <?= e($chapterXp) ?> XP
-                            </p>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
+        <ol class="home-steps">
+            <li>
+                <h3>Learn</h3>
+                <p>Read short explanations and follow practical examples.</p>
+                <img
+                    src="assets/img/lesson-learn.png"
+                    alt="JavaScript lesson explanation with an add function example and task instructions"
+                    loading="lazy"
+                >
             </li>
-        <?php endforeach; ?>
-    </ul>
-</section>
 
+            <li>
+                <h3>Practice</h3>
+                <p>Write JavaScript code and run it in the lesson editor.</p>
+                <img
+                    src="assets/img/lesson-practice.png"
+                    alt="JavaScript code editor with test cases for the add function"
+                    loading="lazy"
+                >
+            </li>
 
-<section class="home-how" aria-labelledby="how-heading">
-    <h2 id="how-heading">How a lesson works</h2>
-
-    <p class="home-how-intro">
-        Learn JavaScript step by step through explanations,
-        coding practice, and lesson challenges.
-    </p>
-
-    <ol class="home-steps">
-        <li>
-            <h3>Learn</h3>
-            <p>Read short explanations and follow practical examples.</p>
-        </li>
-
-        <li>
-            <h3>Practice</h3>
-            <p>Write JavaScript code and run it in the lesson editor.</p>
-        </li>
-
-        <li>
-            <h3>Complete</h3>
-            <p>Pass the lesson tests and move forward to the next lesson.</p>
-        </li>
-    </ol>
-</section>
-
-
+            <li>
+                <h3>Complete</h3>
+                <p>Pass the lesson tests and move forward to the next lesson.</p>
+                <img
+                    src="assets/img/lesson-complete.png"
+                    alt="All three JavaScript lesson tests passed and the next lesson unlocked"
+                    loading="lazy"
+                >
+            </li>
+        </ol>
+    </section>
 </main>
+
 <?php require __DIR__ . '/../includes/footer.php'; ?>
+```
