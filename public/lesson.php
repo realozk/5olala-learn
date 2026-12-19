@@ -30,6 +30,8 @@ function icon(string $name): string
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($lesson['title']) ?> | 5olala Learn</title>
     <link rel="stylesheet" href="css/lesson.css">
+    <script src="js/highlight.js" defer></script>
+    <script src="js/editor.js" defer></script>
 </head>
 <body>
     <a class="skip" href="#code">Skip to editor</a>
@@ -72,16 +74,17 @@ function icon(string $name): string
             <div class="editor">
                 <div class="toolbar">
                     <label for="code"><span class="js-badge">JS</span>solution.js</label>
-                    <button type="button" id="reset" title="Restore starter code"><?= icon('reset') ?>Reset</button>
+                    <button type="button" id="reset" title="Restore starter code"><?= icon('reset') ?><span>Reset</span></button>
                     <button type="button" id="expand" aria-label="Expand workspace" aria-pressed="false" title="Expand workspace"><?= icon('expand') ?></button>
                 </div>
                 <div class="source">
                     <pre id="lines" aria-hidden="true">1&#10;2&#10;3&#10;4&#10;5&#10;6</pre>
-                    <textarea id="code" rows="8" spellcheck="false" autocapitalize="off" autocomplete="off"
+                    <pre id="highlight" aria-hidden="true"></pre>
+                    <textarea id="code" rows="8" maxlength="8000" spellcheck="false" autocapitalize="off" autocomplete="off"
                         aria-describedby="shortcut" aria-label="JavaScript code in solution.js"><?= e($starter) ?></textarea>
                 </div>
                 <div class="actions">
-                    <small id="shortcut">Tab to leave the editor</small>
+                    <small id="shortcut">Ctrl / ⌘ + Enter to run · Tab to exit</small>
                     <button type="button" id="run" disabled><?= icon('play') ?>Run code</button>
                 </div>
             </div>
@@ -111,5 +114,9 @@ function icon(string $name): string
             </div>
         </section>
     </main>
+    <script type="application/json" id="exercise"><?= json_encode([
+        'name' => $name,
+        'tests' => $lesson['tests'],
+    ], JSON_HEX_TAG) ?></script>
 </body>
 </html>

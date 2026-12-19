@@ -135,3 +135,31 @@ td code { color: var(--text); padding-left: 5px; }
     th::before { margin-right: 5px; }
     td code { padding: 0; }
 }
+
+/* Syntax colors sit behind the real textarea. Keep the caret and selection visible. */
+#highlight { position: absolute; inset: 0 0 0 54px; overflow: hidden; pointer-events: none; }
+#code { position: relative; min-width: 0; }
+#code.colored { color: transparent; caret-color: white; }
+#code::selection { background: #39719580; color: white; }
+.keyword { color: #c6a0ff; }
+.call { color: #82c6ff; }
+.number { color: #ffbe87; }
+.comment { color: #94a3b6; }
+.string { color: #88e8bf; }
+#status:not(:empty) { padding: 13px 20px 0; font-size: 14px; overflow-wrap: anywhere; }
+#console { margin: 0; padding: 18px 20px; font-size: 14px; color: #b8c6d6; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 150px; max-height: 300px; overflow: auto; }
+.actual { overflow-wrap: anywhere; max-width: 100px; }
+.pass, .pass .actual, #next[href] { color: var(--green); }
+.fail, .fail .actual { color: var(--red); }
+.pass th::before, .fail th::before { background: currentColor; border-color: currentColor; }
+.expanded article { display: none; }
+.expanded main { grid-template-columns: minmax(0, 1fr); }
+.expanded .source { height: 49vh; }
+@media (max-width: 560px) {
+    #highlight { left: 30px; }
+    #shortcut { max-width: 140px; }
+}
+@media (forced-colors: active) {
+    #code.colored { color: CanvasText; }
+    #highlight { display: none; }
+}
