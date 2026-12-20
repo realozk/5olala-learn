@@ -1,0 +1,272 @@
+/* Dashboard page. Every selector starts with .page-dashboard; colours come from base.css tokens. */
+
+.page-dashboard .dash-lead {
+    margin-bottom: 24px;
+    color: var(--text-soft);
+}
+
+.page-dashboard .dash-section {
+    margin-top: 40px;
+}
+
+.page-dashboard .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+
+.page-dashboard .section-head h2 {
+    margin: 0;
+}
+
+.page-dashboard .dash-section > h2 {
+    margin-bottom: 12px;
+}
+
+/* Four stat tiles */
+.page-dashboard .stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+    margin: 0 0 var(--gap);
+}
+
+.page-dashboard .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.page-dashboard .stat dt {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.page-dashboard .stat dd {
+    margin: 0;
+}
+
+.page-dashboard .stat-value {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font: 700 28px/1.2 var(--mono);
+    color: var(--text);
+}
+
+.page-dashboard .stat-value .icon {
+    width: 22px;
+    height: 22px;
+    color: var(--accent);
+}
+
+.page-dashboard .stat-of {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+.page-dashboard .stat-note {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Continue card */
+.page-dashboard .continue {
+    margin-top: var(--gap);
+    border-color: var(--accent);
+}
+
+.page-dashboard .continue .btn {
+    align-self: flex-start;
+}
+
+.page-dashboard .continue p:last-child {
+    margin-top: 4px;
+}
+
+/* Course filter: the pressed button gets a border and underline as well as a fill. */
+.page-dashboard .course-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.page-dashboard .course-filter [aria-pressed="true"] {
+    border: 1px solid var(--accent);
+    background: var(--raised);
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Course cards */
+.page-dashboard .course-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.page-dashboard .course-item {
+    min-width: 0;
+}
+
+.page-dashboard .course-item h3 {
+    font-size: 17px;
+}
+
+.page-dashboard .course-item h3 a {
+    color: var(--text);
+    text-decoration: none;
+}
+
+.page-dashboard .course-item h3 a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.page-dashboard .course-count {
+    font: 13px/1.4 var(--mono);
+}
+
+/* The hidden screen-reader text in the table cells is absolutely positioned. Without a
+   positioned wrapper it escapes the scrolling box and widens the whole page. */
+.page-dashboard .scroll {
+    position: relative;
+}
+
+/* Activity calendar: weeks run left to right, Monday to Sunday top to bottom. */
+.page-dashboard .calendar {
+    width: auto;
+    min-width: 100%;
+    table-layout: fixed;
+    border-collapse: separate; /* collapsed borders let neighbours hide the border of today's square */
+    border-spacing: 0;
+}
+
+.page-dashboard .calendar caption {
+    padding: 12px 16px;
+}
+
+.page-dashboard .calendar th,
+.page-dashboard .calendar td {
+    padding: 0;
+    border: 0;
+    text-align: center;
+}
+
+.page-dashboard .calendar thead th {
+    height: 28px;
+    padding-inline: 2px;
+    overflow: visible;
+    background: transparent;
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.page-dashboard .calendar tbody th {
+    width: 44px;
+    padding-inline: 8px 4px;
+    color: var(--muted);
+    font: 12px/1 var(--mono);
+    text-align: left;
+    background: transparent;
+}
+
+.page-dashboard .calendar tr > :last-child {
+    padding-right: 4px; /* keeps the border of the last square from being cut off */
+}
+
+.page-dashboard .calendar tbody tr:hover {
+    background: transparent;
+}
+
+.page-dashboard .calendar .day {
+    min-width: 28px;
+    height: 32px;
+    border: 2px solid var(--panel);
+    border-radius: 6px;
+    background: var(--well);
+    color: var(--text);
+    font: 600 12px/1 var(--mono);
+}
+
+.page-dashboard .calendar .is-outside {
+    background: transparent;
+}
+
+.page-dashboard .calendar .level-1 {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.page-dashboard .calendar .level-2 {
+    background: var(--accent-bg);
+    color: var(--accent);
+}
+
+.page-dashboard .calendar .level-3 {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+/* Today is marked with a border, not colour alone. */
+.page-dashboard .calendar .is-today {
+    border-color: var(--text);
+}
+
+.page-dashboard .calendar-key {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.page-dashboard .data-table .num {
+    font-family: var(--mono);
+    white-space: nowrap;
+}
+
+.page-dashboard .data-table tbody th {
+    font-weight: 600;
+    text-align: left;
+}
+
+@media (max-width: 950px) {
+    .page-dashboard .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .page-dashboard .stat {
+        padding: 14px;
+    }
+
+    .page-dashboard .stat-value {
+        font-size: 22px;
+    }
+
+    .page-dashboard .dash-section {
+        margin-top: 32px;
+    }
+}
