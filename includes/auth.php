@@ -3,27 +3,8 @@
 // The session stores only the user's id; the rest is read from the database,
 // so a changed email shows up straight away.
 
-// Only the explicit local test router defines this constant. Stop using
-// the demo automatically when the team replaces the sample users or progress.
-function local_demo_enabled(): bool
-{
-    return PHP_SAPI === 'cli-server'
-        && defined('LEARN_LOCAL_DEMO') && LEARN_LOCAL_DEMO === true
-        && function_exists('stub_demo_user') && function_exists('stub_completed_lessons');
-}
-
 function current_user(): ?array
 {
-    // Never persist a demo user_id that could carry over to normal mode.
-    if (local_demo_enabled()) {
-        if (!empty($_SESSION['demo_signed_out'])) {
-            return null;
-        }
-        $demo = stub_demo_user();
-        unset($demo['password_hash']);
-        return $demo;
-    }
-
     // static: look the user up once per request, however often this is called.
     static $loaded = false;
     static $user = null;
@@ -84,9 +65,6 @@ function logout_user(): void
     // Empty the session and move to a new id (the old one is deleted).
     // We keep a session running so logout.php can still show a flash message.
     $_SESSION = [];
-    if (local_demo_enabled()) {
-        $_SESSION['demo_signed_out'] = true;
-    }
     session_regenerate_id(true);
 }
 

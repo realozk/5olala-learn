@@ -1,73 +1,58 @@
 <?php
 // Progress, XP, streaks and the leaderboard (CONTRACT section 6, queries/progress.php).
-// The functions marked STUB use sample data; Step 5 replaces them with SQL.
-// They read the same sample courses as queries/courses.php, so numbers agree.
+// Every query is a prepared statement. Times are Asia/Riyadh in PHP and
+// +03:00 in the database session (bootstrap.php), so dates agree.
 
-// STUB data: the demo user's completions, lesson id => completed_at.
-// 9 lessons and 130 XP: all of chapters 1–2 of JavaScript Basics and the first
-// lesson of Functions in Depth. Days with activity: today, 1, 2, 3, 9 and 20
-// days ago, so the streak is 4. Other users have completed nothing.
-function stub_completed_lessons(int $userId): array
-{
-    if ($userId !== 1) {
-        return [];
-    }
-    $ago = fn (string $time) => date('Y-m-d H:i:s', strtotime($time));
-    return [
-        1  => $ago('-20 days'),
-        2  => $ago('-9 days'),
-        3  => $ago('-3 days'),
-        4  => $ago('-2 days -2 hours'),
-        5  => $ago('-2 days -1 hour'),
-        6  => $ago('-2 days'),
-        7  => $ago('-1 day'),
-        8  => $ago('-3 minutes'),
-        13 => $ago('-2 minutes'),
-    ];
-}
-
+// Unlocked when it is the first lesson of its course or the lesson before it
+// is completed (CONTRACT section 5).
 function is_unlocked(int $userId, int $lessonId): bool
 {
-    // STUB: reads the "unlocked" flag that course_outline() works out.
-    $lesson = lesson_by_id($lessonId);
-    if ($lesson === null) {
+    $courseId = lesson_course_id($lessonId);
+    if ($courseId === null) {
         return false;
     }
-    foreach (course_outline($lesson['course_id'], $userId) as $chapter) {
-        foreach ($chapter['lessons'] as $item) {
-            if ($item['id'] === $lessonId) {
-                return $item['unlocked'];
-            }
-        }
-    }
-    return false;
+    $ids = course_lesson_ids($courseId);
+    $index = array_search($lessonId, $ids, true);
+    return $index === 0 || is_completed($userId, $ids[$index - 1]);
 }
 
 function is_completed(int $userId, int $lessonId): bool
 {
-    // STUB
-    return isset(stub_completed_lessons($userId)[$lessonId]);
+    $statement = db()->prepare('SELECT 1 FROM completions WHERE user_id = ? AND lesson_id = ?');
+    $statement->execute([$userId, $lessonId]);
+    return $statement->fetchColumn() !== false;
 }
 
+// true if newly completed, false if it already was. The primary key
+// (user_id, lesson_id) refuses a second row, so XP is never earned twice,
+// even when two requests arrive at the same moment.
 function complete_lesson(int $userId, int $lessonId): bool
 {
-    // STUB: answers like the real function would, but nothing is saved,
-    // so the same lesson can be "newly completed" again after a reload.
-    return !is_completed($userId, $lessonId);
+    $statement = db()->prepare('INSERT INTO completions (user_id, lesson_id) VALUES (?, ?)');
+    try {
+        $statement->execute([$userId, $lessonId]);
+    } catch (PDOException $exception) {
+        if (($exception->errorInfo[1] ?? null) === 1062) { // duplicate key: already completed
+            return false;
+        }
+        throw $exception;
+    }
+    return true;
 }
 
 function user_xp(int $userId): int
 {
-    // STUB: the sum of xp_reward over completed lessons, like the real SUM().
-    $xp = 0;
-    foreach (array_keys(stub_completed_lessons($userId)) as $lessonId) {
-        $xp += lesson_by_id($lessonId)['xp_reward'];
-    }
-    return $xp;
+    $statement = db()->prepare(
+        'SELECT COALESCE(SUM(l.xp_reward), 0)
+         FROM completions cp JOIN lessons l ON l.id = cp.lesson_id
+         WHERE cp.user_id = ?'
+    );
+    $statement->execute([$userId]);
+    return (int) $statement->fetchColumn(); // SUM() arrives as a string
 }
 
-// Not a stub: this is the final logic. It counts back day by day from today
-// (or from yesterday, if nothing is done yet today) over activity_by_day().
+// It counts back day by day from today (or from yesterday, if nothing is
+// done yet today) over activity_by_day().
 function streak_days(int $userId): int
 {
     $activeDays = activity_by_day($userId);
@@ -83,10 +68,13 @@ function streak_days(int $userId): int
     return $streak;
 }
 
+// The first unlocked, not completed lesson, going through the courses in order.
 function continue_lesson(int $userId): ?array
 {
-    // STUB: the first unlocked, not completed lesson, going through the courses in order.
     foreach (courses_list($userId) as $course) {
+        if ($course['completed_count'] >= $course['lesson_count']) {
+            continue; // finished course: no need to load its outline
+        }
         foreach (course_outline($course['id'], $userId) as $chapter) {
             foreach ($chapter['lessons'] as $lesson) {
                 if ($lesson['unlocked'] && !$lesson['completed']) {
@@ -100,79 +88,78 @@ function continue_lesson(int $userId): ?array
 
 function recent_activity(int $userId, int $limit = 10): array
 {
-    // STUB
-    $done = stub_completed_lessons($userId);
-    arsort($done); // newest first
-    $rows = [];
-    foreach ($done as $lessonId => $completedAt) {
-        $lesson = lesson_by_id($lessonId);
-        $rows[] = [
-            'lesson_id'    => $lessonId,
-            'lesson_title' => $lesson['title'],
-            'course_title' => $lesson['course_title'],
-            'xp_reward'    => $lesson['xp_reward'],
-            'completed_at' => $completedAt,
-        ];
-    }
-    return array_slice($rows, 0, $limit);
+    $statement = db()->prepare(
+        'SELECT cp.lesson_id, l.title AS lesson_title, c.title AS course_title,
+                l.xp_reward, cp.completed_at
+         FROM completions cp
+         JOIN lessons l ON l.id = cp.lesson_id
+         JOIN chapters ch ON ch.id = l.chapter_id
+         JOIN courses c ON c.id = ch.course_id
+         WHERE cp.user_id = ?
+         ORDER BY cp.completed_at DESC, cp.lesson_id DESC
+         LIMIT ?'
+    );
+    $statement->bindValue(1, $userId, PDO::PARAM_INT);
+    $statement->bindValue(2, $limit, PDO::PARAM_INT); // LIMIT needs a real integer
+    $statement->execute();
+    return $statement->fetchAll();
 }
 
+// Completions per day for the last $days days (today included), only days
+// with activity: ['2026-12-19' => 3, ...], oldest first.
 function activity_by_day(int $userId, int $days = 84): array
 {
-    // STUB: counts the sample completions per day, for the last $days days.
     $firstDay = date('Y-m-d', strtotime('-' . ($days - 1) . ' days'));
-    $result = [];
-    foreach (stub_completed_lessons($userId) as $completedAt) {
-        $day = substr($completedAt, 0, 10);
-        if ($day >= $firstDay) {
-            $result[$day] = ($result[$day] ?? 0) + 1;
-        }
-    }
-    ksort($result);
-    return $result;
+    $statement = db()->prepare(
+        'SELECT DATE(completed_at) AS day, COUNT(*) AS total
+         FROM completions
+         WHERE user_id = ? AND completed_at >= ?
+         GROUP BY DATE(completed_at)
+         ORDER BY day'
+    );
+    $statement->execute([$userId, $firstDay]);
+    return array_map('intval', $statement->fetchAll(PDO::FETCH_KEY_PAIR));
 }
 
+// Users ranked by XP in the range: 'week' counts completions since Monday
+// 00:00, anything else counts all time. Users with no XP in the range are
+// left out. Ties: more XP first, then username A–Z; every row gets its own rank.
 function leaderboard(string $range, int $limit = 20): array
 {
-    // STUB: fixed rows for the other users; the demo user's row is worked out
-    // from the sample completions, so it matches the XP badge and dashboard.
-    $range = $range === 'week' ? 'week' : 'all';
-    $others = $range === 'week'
-        ? [
-            ['user_id' => 3, 'username' => 'sara_codes', 'xp' => 120, 'lessons' => 8],
-            ['user_id' => 5, 'username' => 'khalid99', 'xp' => 20, 'lessons' => 2],
-        ]
-        : [
-            ['user_id' => 3, 'username' => 'sara_codes', 'xp' => 310, 'lessons' => 24],
-            ['user_id' => 4, 'username' => 'noor_js', 'xp' => 245, 'lessons' => 19],
-            ['user_id' => 5, 'username' => 'khalid99', 'xp' => 90, 'lessons' => 8],
-            ['user_id' => 6, 'username' => 'lina_dev', 'xp' => 40, 'lessons' => 4],
+    $since = $range === 'week'
+        ? date('Y-m-d H:i:s', strtotime('monday this week'))
+        : '1970-01-01 00:00:00';
+    $statement = db()->prepare(
+        'SELECT u.id AS user_id, u.username,
+                SUM(l.xp_reward) AS xp, COUNT(*) AS lessons
+         FROM completions cp
+         JOIN users u ON u.id = cp.user_id
+         JOIN lessons l ON l.id = cp.lesson_id
+         WHERE cp.completed_at >= ?
+         GROUP BY u.id, u.username
+         ORDER BY xp DESC, u.username
+         LIMIT ?'
+    );
+    $statement->bindValue(1, $since);
+    $statement->bindValue(2, $limit, PDO::PARAM_INT);
+    $statement->execute();
+
+    $rows = [];
+    foreach ($statement->fetchAll() as $index => $row) {
+        $rows[] = [
+            'rank'     => $index + 1,
+            'user_id'  => (int) $row['user_id'],
+            'username' => $row['username'],
+            'xp'       => (int) $row['xp'],
+            'lessons'  => (int) $row['lessons'],
         ];
-
-    // The week starts on Monday at 00:00.
-    $since = $range === 'week' ? date('Y-m-d H:i:s', strtotime('monday this week')) : '';
-    $demo = ['user_id' => 1, 'username' => 'demo', 'xp' => 0, 'lessons' => 0];
-    foreach (stub_completed_lessons(1) as $lessonId => $completedAt) {
-        if ($completedAt >= $since) {
-            $demo['xp'] += lesson_by_id($lessonId)['xp_reward'];
-            $demo['lessons']++;
-        }
     }
-
-    $rows = $others;
-    if ($demo['xp'] > 0) {
-        $rows[] = $demo; // users with no XP in the range are left out
-    }
-    usort($rows, fn ($a, $b) => $b['xp'] <=> $a['xp']);
-    foreach ($rows as $index => $row) {
-        $rows[$index] = ['rank' => $index + 1] + $row;
-    }
-    return array_slice($rows, 0, $limit);
+    return $rows;
 }
 
+// The user's place in leaderboard(), or null with no XP in that range.
 function user_rank(int $userId, string $range): ?int
 {
-    // STUB: the user's place in leaderboard(), or null with no XP in that range.
     foreach (leaderboard($range, PHP_INT_MAX) as $row) {
         if ($row['user_id'] === $userId) {
             return $row['rank'];

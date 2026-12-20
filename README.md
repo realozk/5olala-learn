@@ -1,21 +1,33 @@
 # 5olala Learn
 
-## Run the whole site (skeleton)
+## Run the whole site
 
-All ten pages run on the shared skeleton in `includes/`. Until Step 5 the
-queries in `includes/queries/` are stubs (`// STUB`) that return sample data,
-so you need the config file but not a database yet.
+All ten pages run on the shared code in `includes/`, and every query in
+`includes/queries/` reads the MySQL database.
 
-1. Copy `includes/db.local.example.php` to `includes/db.local.php`. Git ignores this copy, so your password stays on your computer.
-2. Start PHP from the repository folder. Use a PHP with `pdo_mysql` and `mbstring`, for example XAMPP's:
+1. Start MySQL (in XAMPP: **Start** next to MySQL).
+2. In phpMyAdmin, create a database called `5olala` with the collation `utf8mb4_unicode_ci`. Import `sql/schema.sql` into it, then `sql/seed.sql`. Import both again whenever you want the sample data back; `schema.sql` deletes everything first.
+3. Copy `includes/db.local.example.php` to `includes/db.local.php` and change the details if your MySQL user or password differ. Git ignores this copy, so your password stays on your computer.
+4. Start PHP from the repository folder. Use a PHP with `pdo_mysql` and `mbstring`, for example XAMPP's:
 
    ```sh
    C:\xampp\php\php.exe -S 127.0.0.1:8196 -t public
    ```
 
-3. Open <http://127.0.0.1:8196/index.php>.
+5. Open <http://127.0.0.1:8196/index.php>.
 
-Once the real queries land, also create a database called `5olala` and import `sql/schema.sql`, then `sql/seed.sql`, in phpMyAdmin.
+### Demo login
+
+Log in at `login.php` with this account to see the pages a member sees:
+
+| Email | Password |
+| --- | --- |
+| `demo@example.com` | `learnjs2026` |
+
+The seed also creates seven other learners, so the leaderboard, streaks and
+the activity calendar have data. Their completion times are counted back from
+the moment you import `seed.sql`, so the demo account always has a 4-day streak
+right after an import.
 
 The rest of this README describes Omar's Lesson page milestone.
 

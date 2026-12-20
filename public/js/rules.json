@@ -1,0 +1,71 @@
+{
+  "username": {
+    "required": true,
+    "min": 3,
+    "max": 20,
+    "pattern": "^[a-z0-9_]+$",
+    "message": "Use 3–20 lowercase letters, numbers or underscores."
+  },
+  "email": {
+    "required": true,
+    "max": 254,
+    "type": "email",
+    "message": "Enter an email address like name@example.com."
+  },
+  "password_new": {
+    "required": true,
+    "trim": false,
+    "min": 8,
+    "max": 72,
+    "patterns": ["[A-Za-z]", "[0-9]"],
+    "message": "Use 8–72 characters with at least one letter and one number."
+  },
+  "password_confirm": {
+    "required": true,
+    "trim": false,
+    "matches": "password_new",
+    "message": "The passwords don't match."
+  },
+  "password_current": {
+    "required": true,
+    "trim": false,
+    "message": "Enter your password."
+  },
+  "name": {
+    "required": true,
+    "min": 2,
+    "max": 60,
+    "message": "Enter your name (2–60 characters)."
+  },
+  "contact_topic": {
+    "required": true,
+    "oneOf": ["bug", "content", "account", "other"],
+    "message": "Choose a topic."
+  },
+  "message": {
+    "required": true,
+    "min": 20,
+    "max": 2000,
+    "message": "Write at least 20 characters (at most 2000)."
+  },
+  "confirm_username": {
+    "required": true,
+    "message": "Type your username to confirm."
+  },
+  "search": {
+    "max": 50,
+    "message": "Search with 50 characters or fewer."
+  },
+  "level": {
+    "oneOf": ["beginner", "intermediate"],
+    "fallback": ""
+  },
+  "topic": {
+    "oneOf": ["basics", "functions", "arrays", "dom", "async"],
+    "fallback": ""
+  },
+  "range": {
+    "oneOf": ["week", "all"],
+    "fallback": "all"
+  }
+}

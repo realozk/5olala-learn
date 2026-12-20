@@ -1,0 +1,47 @@
+/* Log in page. Every selector starts with .page-login; colours come from base.css tokens. */
+
+.page-login .auth-card {
+    max-width: 480px;
+    margin: 32px auto;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.page-login .auth-lead {
+    margin-bottom: 24px;
+    color: var(--text-soft);
+}
+
+/* Input and its Show password button side by side. */
+.page-login .password-row {
+    display: flex;
+    gap: 8px;
+}
+
+.page-login .password-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-login .password-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.page-login .auth-switch {
+    margin: 20px 0 0;
+    color: var(--text-soft);
+}
+
+@media (max-width: 560px) {
+    .page-login .auth-card {
+        margin: 16px 0;
+        padding: 20px 16px;
+    }
+
+    .page-login .password-row {
+        flex-direction: column;
+    }
+}

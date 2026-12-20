@@ -1,0 +1,61 @@
+/* Register page. Every selector starts with .page-register; colours come from base.css tokens. */
+
+.page-register .auth-card {
+    max-width: 480px;
+    margin: 32px auto;
+    padding: 28px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--panel);
+}
+
+.page-register .auth-lead {
+    margin-bottom: 24px;
+    color: var(--text-soft);
+}
+
+/* Input and its Show password button side by side. */
+.page-register .password-row {
+    display: flex;
+    gap: 8px;
+}
+
+.page-register .password-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-register .password-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.page-register .password-checklist {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.page-register .password-checklist .check-state {
+    font-weight: 600;
+}
+
+/* Met lines turn green, and their word changes to "Done:" as well. */
+.page-register .password-checklist .is-met {
+    color: var(--accent);
+}
+
+.page-register .auth-switch {
+    margin: 20px 0 0;
+    color: var(--text-soft);
+}
+
+@media (max-width: 560px) {
+    .page-register .auth-card {
+        margin: 16px 0;
+        padding: 20px 16px;
+    }
+
+    .page-register .password-row {
+        flex-direction: column;
+    }
+}

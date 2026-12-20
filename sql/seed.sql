@@ -1,7 +1,7 @@
 -- 5olala Learn seed data (CONTRACT section 5).
 -- Import sql/schema.sql first, then import this file.
 -- Course, chapter and lesson rows are authored by Omar.
--- Mazen adds the demo users and sample completions below (or in a separate section).
+-- Mazen's demo users and sample completions are at the end of the file.
 -- Note: JSON strings inside SQL single-quoted literals double their backslashes
 -- (\\n and \\") so MySQL/MariaDB unescapes them into valid JSON (\n and \").
 
@@ -166,3 +166,109 @@ INSERT INTO lessons (id, chapter_id, position, type, title, intro, hint, xp_rewa
  'Look at the keyword placed before function loadData() in the previous lesson.',
  15,
  '{"question":"Where can you use the await keyword inside a function?","options":["In any normal function","Only inside a function marked async","Only inside a while loop"],"answer":1,"explain":"You can only use await inside a function declared with the async keyword."}');
+
+-- ---------------------------------------------------------------------------
+-- Demo users and completions (Mazen).
+-- All eight users share the password learnjs2026; README.md lists only the
+-- demo account. The hash is password_hash('learnjs2026', PASSWORD_DEFAULT).
+-- Completion times are relative to NOW(), so whenever this file is imported
+-- the streaks, the "this week" leaderboard and the activity calendar have data.
+-- Every user's lessons follow the unlock rule: each course from its first
+-- lesson, in order, with no gaps.
+-- ---------------------------------------------------------------------------
+
+INSERT INTO users (id, username, email, password_hash, created_at) VALUES
+(1, 'demo',        'demo@example.com',  '$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 30 DAY),
+(2, 'sara_codes',  'sara@example.com',  '$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 30 DAY),
+(3, 'noor_js',     'noor@example.com',  '$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 29 DAY),
+(4, 'khalid99',    'khalid@example.com','$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 26 DAY),
+(5, 'lina_dev',    'lina@example.com',  '$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 7 DAY),
+(6, 'yousef_k',    'yousef@example.com','$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 22 DAY),
+(7, 'huda_learns', 'huda@example.com',  '$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 15 DAY),
+(8, 'fahad_new',   'fahad@example.com', '$2y$10$5VZ5LQYGAV9baZ7xFIcTAu4lhvfsCVGwUB/fkzCV6DkUUkI6LWxD6', NOW() - INTERVAL 28 DAY);
+
+INSERT INTO completions (user_id, lesson_id, completed_at) VALUES
+-- demo: chapters 1-2 of JavaScript Basics and the first lesson of Functions
+-- in Depth; active today and the 3 days before (streak 4), plus 9 and 20 days ago.
+(1, 1,  NOW() - INTERVAL 20 DAY),
+(1, 2,  NOW() - INTERVAL 9 DAY),
+(1, 3,  NOW() - INTERVAL 3 DAY),
+(1, 4,  NOW() - INTERVAL 2 DAY - INTERVAL 2 HOUR),
+(1, 5,  NOW() - INTERVAL 2 DAY - INTERVAL 1 HOUR),
+(1, 6,  NOW() - INTERVAL 2 DAY),
+(1, 7,  NOW() - INTERVAL 1 DAY),
+(1, 8,  NOW() - INTERVAL 3 MINUTE),
+(1, 13, NOW() - INTERVAL 2 MINUTE),
+
+-- sara_codes: courses 1, 2 and 3 complete; streak 5.
+(2, 1,  NOW() - INTERVAL 28 DAY),
+(2, 2,  NOW() - INTERVAL 27 DAY),
+(2, 3,  NOW() - INTERVAL 25 DAY),
+(2, 4,  NOW() - INTERVAL 22 DAY),
+(2, 5,  NOW() - INTERVAL 20 DAY),
+(2, 6,  NOW() - INTERVAL 18 DAY),
+(2, 7,  NOW() - INTERVAL 15 DAY),
+(2, 8,  NOW() - INTERVAL 13 DAY),
+(2, 9,  NOW() - INTERVAL 11 DAY),
+(2, 10, NOW() - INTERVAL 9 DAY),
+(2, 11, NOW() - INTERVAL 7 DAY),
+(2, 12, NOW() - INTERVAL 6 DAY),
+(2, 13, NOW() - INTERVAL 4 DAY),
+(2, 14, NOW() - INTERVAL 3 DAY),
+(2, 15, NOW() - INTERVAL 2 DAY),
+(2, 16, NOW() - INTERVAL 1 DAY - INTERVAL 1 HOUR),
+(2, 17, NOW() - INTERVAL 1 DAY),
+(2, 18, NOW() - INTERVAL 1 HOUR),
+
+-- noor_js: course 1 complete and all of The DOM; streak 2.
+(3, 1,  NOW() - INTERVAL 29 DAY),
+(3, 2,  NOW() - INTERVAL 29 DAY + INTERVAL 1 HOUR),
+(3, 3,  NOW() - INTERVAL 26 DAY),
+(3, 4,  NOW() - INTERVAL 24 DAY),
+(3, 5,  NOW() - INTERVAL 21 DAY),
+(3, 6,  NOW() - INTERVAL 19 DAY),
+(3, 7,  NOW() - INTERVAL 17 DAY),
+(3, 8,  NOW() - INTERVAL 14 DAY),
+(3, 9,  NOW() - INTERVAL 12 DAY),
+(3, 10, NOW() - INTERVAL 10 DAY),
+(3, 11, NOW() - INTERVAL 8 DAY),
+(3, 12, NOW() - INTERVAL 5 DAY),
+(3, 19, NOW() - INTERVAL 1 DAY),
+(3, 20, NOW() - INTERVAL 30 MINUTE),
+
+-- khalid99: the first 6 lessons of course 1; last active 2 days ago, so streak 0.
+(4, 1,  NOW() - INTERVAL 25 DAY),
+(4, 2,  NOW() - INTERVAL 23 DAY),
+(4, 3,  NOW() - INTERVAL 16 DAY),
+(4, 4,  NOW() - INTERVAL 12 DAY),
+(4, 5,  NOW() - INTERVAL 6 DAY),
+(4, 6,  NOW() - INTERVAL 2 DAY),
+
+-- lina_dev: joined a week ago; 3 lessons of course 1 and all of Async JavaScript.
+(5, 1,  NOW() - INTERVAL 6 DAY),
+(5, 2,  NOW() - INTERVAL 5 DAY),
+(5, 3,  NOW() - INTERVAL 4 DAY),
+(5, 21, NOW() - INTERVAL 1 DAY),
+(5, 22, NOW() - INTERVAL 1 DAY + INTERVAL 20 MINUTE),
+
+-- yousef_k: 9 lessons of course 1 and 2 of course 2; streak 1 (yesterday).
+(6, 1,  NOW() - INTERVAL 22 DAY),
+(6, 2,  NOW() - INTERVAL 21 DAY),
+(6, 3,  NOW() - INTERVAL 19 DAY),
+(6, 4,  NOW() - INTERVAL 17 DAY),
+(6, 5,  NOW() - INTERVAL 14 DAY),
+(6, 6,  NOW() - INTERVAL 11 DAY),
+(6, 7,  NOW() - INTERVAL 9 DAY),
+(6, 8,  NOW() - INTERVAL 8 DAY),
+(6, 9,  NOW() - INTERVAL 5 DAY),
+(6, 13, NOW() - INTERVAL 3 DAY),
+(6, 14, NOW() - INTERVAL 1 DAY),
+
+-- huda_learns: 4 lessons of course 1, all more than a week ago.
+(7, 1,  NOW() - INTERVAL 15 DAY),
+(7, 2,  NOW() - INTERVAL 14 DAY),
+(7, 3,  NOW() - INTERVAL 12 DAY),
+(7, 4,  NOW() - INTERVAL 10 DAY),
+
+-- fahad_new: one lesson, long ago, so he shows on "All time" but not "This week".
+(8, 1,  NOW() - INTERVAL 27 DAY);
