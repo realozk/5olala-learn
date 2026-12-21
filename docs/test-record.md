@@ -152,18 +152,18 @@ This is the test table from Lab 8, Milestone 4, filled in page by page. It goes 
 | Check | How to verify | Result | Date | Tester | Notes |
 |---|---|---|---|---|---|
 | Links | Click every link on the page | Not tested yet |  |  |  |
-| Images | No broken-image icon anywhere | Not tested yet |  |  |  |
+| Images | No broken-image icon anywhere | Pass | 21 Dec | Mazen | No `img` elements; the bolt and arrow icons are inline SVG. |
 | HTML validity | W3C Markup Validation of the page output | Not tested yet |  |  |  |
 | CSS validity | W3C CSS Validation of every CSS file the page loads | Not tested yet |  |  |  |
-| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Not tested yet |  |  |  |
-| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Not tested yet |  |  |  |
-| alt | Every image has a readable alt (or alt="" if decorative) | Not tested yet |  |  |  |
-| label | Every field has a `<label for>` | Not tested yet |  |  |  |
+| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Not tested yet |  |  | Checked at 375 px only: page width 375, no sideways scroll; the calendar scrolls inside its own box. 320, 768 and 1280 px still to do. |
+| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Pass | 21 Dec | Mazen | One h1 "Dashboard"; h2 for stats (visually hidden), Continue, Your courses, Activity, Recent lessons; h3 only for course names inside Your courses. |
+| alt | Every image has a readable alt (or alt="" if decorative) | Pass | 21 Dec | Mazen | No images on the page. |
+| label | Every field has a `<label for>` | Pass | 21 Dec | Mazen | No form fields. The filter buttons are named by their text and grouped as "Filter courses"; every `progress` has an `aria-label`. |
 | Keyboard | Tab through without the mouse; focus always visible; no trap | Not tested yet |  |  |  |
 | Contrast | Text is at least 4.5:1 against its background | Not tested yet |  |  |  |
-| JavaScript | Every interaction works | Not tested yet |  |  |  |
-| Validation | Empty and invalid values are refused, with a message beside the field | Not tested yet |  |  |  |
-| Console | No errors in the browser console | Not tested yet |  |  |  |
+| JavaScript | Every interaction works | Pass | 21 Dec | Mazen | Filter: In progress shows 2 of 5, Completed shows 0 and the "No courses match" note, All shows 5; `aria-pressed` follows; status reads "Showing 2 of 5 courses.". The calendar opens scrolled to today. |
+| Validation | Empty and invalid values are refused, with a message beside the field | Pass | 21 Dec | Mazen | Nothing to validate: the page has no form. |
+| Console | No errors in the browser console | Pass | 21 Dec | Mazen | No errors after loading and using the filter. |
 
 ### Leaderboard — `leaderboard.php` (Pair B)
 
@@ -188,17 +188,17 @@ This is the test table from Lab 8, Milestone 4, filled in page by page. It goes 
 | Check | How to verify | Result | Date | Tester | Notes |
 |---|---|---|---|---|---|
 | Links | Click every link on the page | Not tested yet |  |  |  |
-| Images | No broken-image icon anywhere | Not tested yet |  |  |  |
+| Images | No broken-image icon anywhere | Pass | 21 Dec | Mazen | No `img` elements. |
 | HTML validity | W3C Markup Validation of the page output | Not tested yet |  |  |  |
 | CSS validity | W3C CSS Validation of every CSS file the page loads | Not tested yet |  |  |  |
-| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Not tested yet |  |  |  |
-| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Not tested yet |  |  |  |
-| alt | Every image has a readable alt (or alt="" if decorative) | Not tested yet |  |  |  |
-| label | Every field has a `<label for>` | Not tested yet |  |  |  |
+| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Not tested yet |  |  | Checked at 375 px only: page width 375, no sideways scroll. 320, 768 and 1280 px still to do. |
+| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Pass | 21 Dec | Mazen | One h1 "Settings"; four h2 cards: Your account, Change email, Change password, Delete account. |
+| alt | Every image has a readable alt (or alt="" if decorative) | Pass | 21 Dec | Mazen | No images on the page. |
+| label | Every field has a `<label for>` | Pass | 21 Dec | Mazen | All 6 fields have a `<label for>`. |
 | Keyboard | Tab through without the mouse; focus always visible; no trap | Not tested yet |  |  |  |
 | Contrast | Text is at least 4.5:1 against its background | Not tested yet |  |  |  |
-| JavaScript | Every interaction works | Not tested yet |  |  |  |
-| Validation | Empty and invalid values are refused, with a message beside the field | Not tested yet |  |  |  |
+| JavaScript | Every interaction works | Pass | 21 Dec | Mazen | All 4 Show password buttons appear and switch the field to text. A wrong username stops the delete form, shows "Type your username to confirm." and focuses the field. |
+| Validation | Empty and invalid values are refused, with a message beside the field | Pass | 21 Dec | Mazen | Every form refuses empty and invalid values with a message beside the field, with and without JavaScript (see Feature tests). |
 | Console | No errors in the browser console | Not tested yet |  |  |  |
 
 ## 2. Feature tests
@@ -295,7 +295,12 @@ Known limit, for the report: the throttle is stored in the session, so clearing 
 
 | # | Input or action | Expected | Actual | Result | Date | Tester |
 |---|---|---|---|---|---|---|
-| 1 |  |  |  |  |  |  |
+| 1 | Demo user right after a fresh import | Stats from the database | 95 XP; level 1 with "5 XP to level 2"; streak "4 days" and "You finished a lesson today."; 9 of 22 lessons; continue at lesson 9 "Making decisions with if and else" | Pass | 21 Dec | Mazen |
+| 2 | Activity calendar for the demo user | One number per active day, same as the database | 21 Dec (today) 2, 20 Dec 1, 19 Dec 3, 18 Dec 1, 12 Dec 1, 1 Dec 1; every other day empty | Pass | 21 Dec | Mazen |
+| 3 | Recent lessons for the demo user | Finished lessons, newest first | 9 rows, the demo user's 9 completions | Pass | 21 Dec | Mazen |
+| 4 | `fahad_new` (one lesson, 27 days ago) | Streak 0 with a nudge | "0 days", "Finish a lesson to start a streak.", 1 of 22 | Pass | 21 Dec | Mazen |
+| 5 | Course filter (JS on) | Shows matching courses and says how many | In progress: 2 of 5; Completed: none, "No courses match this filter."; All: 5; status "Showing 2 of 5 courses." | Pass | 21 Dec | Mazen |
+| 6 | 375 px wide | No sideways page scroll | Page 375 px; the calendar scrolls in its box and starts at today | Pass | 21 Dec | Mazen |
 
 ### Leaderboard (Pair B)
 
@@ -307,7 +312,20 @@ Known limit, for the report: the throttle is stored in the session, so clearing 
 
 | # | Input or action | Expected | Actual | Result | Date | Tester |
 |---|---|---|---|---|---|---|
-| 1 |  |  |  |  |  |  |
+| 1 | Change email with both fields empty (JS off) | A message beside each field | "Enter an email address like name@example.com." and "Enter your password." | Pass | 21 Dec | Mazen |
+| 2 | New email `LINA@example.com`, the current one in other letters | Refused | "That is already your email address." | Pass | 21 Dec | Mazen |
+| 3 | New email `sara@example.com` (taken) | Refused | "An account already uses this email." | Pass | 21 Dec | Mazen |
+| 4 | Valid new email with a wrong password | Refused | "Your current password is incorrect." | Pass | 21 Dec | Mazen |
+| 5 | `Lina2@Example.com` with the right password | Saved in lowercase | 302 to settings.php, "Your email address was changed.", the card shows lina2@example.com | Pass | 21 Dec | Mazen |
+| 6 | Change password with a wrong current password | Refused | "Your current password is incorrect." | Pass | 21 Dec | Mazen |
+| 7 | New password the same as the current one | Refused | "Choose a password you are not using now." | Pass | 21 Dec | Mazen |
+| 8 | New password `short`, confirmation `other` | Two messages | "Use 8–72 characters with at least one letter and one number." and "The passwords don't match." | Pass | 21 Dec | Mazen |
+| 9 | Valid new password `newpass22`, then log in with the old and the new one | Old refused, new works | 302 to settings.php; old password refused on Log in; new one logs in | Pass | 21 Dec | Mazen |
+| 10 | Delete with the username empty, `sara_codes`, or `LINA_DEV` | Refused | "Type your username to confirm." each time; account kept | Pass | 21 Dec | Mazen |
+| 11 | Post an unknown `action` | Error page | 400 | Pass | 21 Dec | Mazen |
+| 12 | Delete with a changed CSRF token | Error page | 403 | Pass | 21 Dec | Mazen |
+| 13 | Delete with `lina_dev` | Account gone, logged out | 302 to index.php, "Your account was deleted.", Log in link shown; 7 users left; 0 completions for her; her email no longer logs in | Pass | 21 Dec | Mazen |
+| 14 | JS on: submit Change email empty, and Delete with a wrong username | Stopped before sending | Both forms blocked with their messages; focus moves to the username field | Pass | 21 Dec | Mazen |
 
 ## 3. Security and site-wide tests
 
