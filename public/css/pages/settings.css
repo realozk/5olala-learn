@@ -1,0 +1,85 @@
+/* Settings page. Every selector starts with .page-settings; colours come from base.css tokens. */
+
+.page-settings .settings-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 640px;
+    margin-top: 24px;
+}
+
+.page-settings .card {
+    gap: 16px;
+    padding: 24px;
+}
+
+.page-settings .card form {
+    margin: 0;
+}
+
+/* Account facts: label and value side by side, stacked on a phone. */
+.page-settings .account-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+}
+
+.page-settings .account-facts div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+}
+
+.page-settings .account-facts dt {
+    flex: 0 0 120px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.page-settings .account-facts dd {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+/* Input and its Show password button side by side. */
+.page-settings .password-row {
+    display: flex;
+    gap: 8px;
+}
+
+.page-settings .password-row input {
+    flex: 1;
+    min-width: 0;
+}
+
+.page-settings .password-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* Delete account: a red border and a red heading, plus the words, so it never relies on colour alone. */
+.page-settings .danger-zone {
+    border-color: var(--danger);
+}
+
+.page-settings .danger-zone h2 {
+    color: var(--danger);
+}
+
+@media (max-width: 560px) {
+    .page-settings .card {
+        padding: 18px 16px;
+    }
+
+    .page-settings .account-facts dt {
+        flex-basis: 100%;
+    }
+
+    .page-settings .password-row {
+        flex-direction: column;
+    }
+}
