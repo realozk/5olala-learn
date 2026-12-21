@@ -57,23 +57,23 @@ This is the test table from Lab 8, Milestone 4, filled in page by page. It goes 
 | Validation | Empty and invalid values are refused, with a message beside the field | Not tested yet |  |  |  |
 | Console | No errors in the browser console | Not tested yet |  |  |  |
 
-### Course — `course.php?id=1` (Pair B)
+### Course — `course.php?id=1` (Mazen)
 
 | Check | How to verify | Result | Date | Tester | Notes |
 |---|---|---|---|---|---|
-| Links | Click every link on the page | Not tested yet |  |  |  |
-| Images | No broken-image icon anywhere | Not tested yet |  |  |  |
+| Links | Click every link on the page | Pass | 21 Dec | Mazen | Guest: 8 links answer 200, 3 members-only links send you to Log in. Demo user: 16 answer 200; Register and Log in send members to the Dashboard. |
+| Images | No broken-image icon anywhere | Pass | 21 Dec | Mazen | No `img` elements; the bolt, arrow, check and lock icons are inline SVG with `aria-hidden="true"`. |
 | HTML validity | W3C Markup Validation of the page output | Not tested yet |  |  |  |
 | CSS validity | W3C CSS Validation of every CSS file the page loads | Not tested yet |  |  |  |
-| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Not tested yet |  |  |  |
-| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Not tested yet |  |  |  |
-| alt | Every image has a readable alt (or alt="" if decorative) | Not tested yet |  |  |  |
-| label | Every field has a `<label for>` | Not tested yet |  |  |  |
-| Keyboard | Tab through without the mouse; focus always visible; no trap | Not tested yet |  |  |  |
-| Contrast | Text is at least 4.5:1 against its background | Not tested yet |  |  |  |
-| JavaScript | Every interaction works | Not tested yet |  |  |  |
-| Validation | Empty and invalid values are refused, with a message beside the field | Not tested yet |  |  |  |
-| Console | No errors in the browser console | Not tested yet |  |  |  |
+| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Pass | 21 Dec | Mazen | Page width equals the window at 320, 375, 768 and 1280 px. At 560 px and below, the lesson state moves under the title. |
+| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Pass | 21 Dec | Mazen | One h1 (the course title); h2 "Your progress" and "Lessons" (visually hidden); one h3 per chapter; lessons in an `ol`. |
+| alt | Every image has a readable alt (or alt="" if decorative) | Pass | 21 Dec | Mazen | No images on the page. |
+| label | Every field has a `<label for>` | Pass | 21 Dec | Mazen | No form fields. The progress bar is labelled by its "8 of 12 lessons finished" text. |
+| Keyboard | Tab through without the mouse; focus always visible; no trap | Not tested yet |  |  | The page only has links and one button; tab through it once to confirm. |
+| Contrast | Text is at least 4.5:1 against its background | Pass | 21 Dec | Mazen | Lowest 7.52:1 (muted text on the panel). Done 12.22:1, Ready 10.81:1. |
+| JavaScript | Every interaction works | Pass | 21 Dec | Mazen | Hide finished lessons: course 1 goes from 12 to 4 lessons, finished chapters say "Every lesson in this chapter is finished.", and the status line says what changed. Pressing it again shows all 12. |
+| Validation | Empty and invalid values are refused, with a message beside the field | Pass | 21 Dec | Mazen | A missing, non-numeric, negative or unknown `id` gives the 404 page. |
+| Console | No errors in the browser console | Pass | 21 Dec | Mazen | No errors after loading and using the button. |
 
 ### Lesson — `lesson.php?id=1` (Omar)
 
@@ -165,23 +165,23 @@ This is the test table from Lab 8, Milestone 4, filled in page by page. It goes 
 | Validation | Empty and invalid values are refused, with a message beside the field | Pass | 21 Dec | Mazen | Nothing to validate: the page has no form. |
 | Console | No errors in the browser console | Pass | 21 Dec | Mazen | No errors after loading and using the filter. |
 
-### Leaderboard — `leaderboard.php` (Pair B)
+### Leaderboard — `leaderboard.php` (Mazen)
 
 | Check | How to verify | Result | Date | Tester | Notes |
 |---|---|---|---|---|---|
-| Links | Click every link on the page | Not tested yet |  |  |  |
-| Images | No broken-image icon anywhere | Not tested yet |  |  |  |
+| Links | Click every link on the page | Pass | 21 Dec | Mazen | Guest: 9 links answer 200, 3 members-only links send you to Log in. Demo user: 10 answer 200; Register and Log in send members to the Dashboard. Same for `?range=week`. |
+| Images | No broken-image icon anywhere | Pass | 21 Dec | Mazen | No `img` elements. |
 | HTML validity | W3C Markup Validation of the page output | Not tested yet |  |  |  |
 | CSS validity | W3C CSS Validation of every CSS file the page loads | Not tested yet |  |  |  |
-| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Not tested yet |  |  |  |
-| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Not tested yet |  |  |  |
-| alt | Every image has a readable alt (or alt="" if decorative) | Not tested yet |  |  |  |
-| label | Every field has a `<label for>` | Not tested yet |  |  |  |
-| Keyboard | Tab through without the mouse; focus always visible; no trap | Not tested yet |  |  |  |
-| Contrast | Text is at least 4.5:1 against its background | Not tested yet |  |  |  |
-| JavaScript | Every interaction works | Not tested yet |  |  |  |
-| Validation | Empty and invalid values are refused, with a message beside the field | Not tested yet |  |  |  |
-| Console | No errors in the browser console | Not tested yet |  |  |  |
+| Responsiveness | Resize to 320, 375, 768 and 1280 px; nothing scrolls sideways | Pass | 21 Dec | Mazen | Page width equals the window at 320, 375, 768 and 1280 px; the table sits in a `.scroll` box. |
+| Semantics | Landmarks (header, nav, main, footer); one h1; no skipped heading level | Pass | 21 Dec | Mazen | One h1; the range links are a `nav` named "Leaderboard range"; the table has a caption, `scope="col"` headers and the learner as `scope="row"`. |
+| alt | Every image has a readable alt (or alt="" if decorative) | Pass | 21 Dec | Mazen | No images on the page. |
+| label | Every field has a `<label for>` | Pass | 21 Dec | Mazen | No form fields. |
+| Keyboard | Tab through without the mouse; focus always visible; no trap | Pass | 21 Dec | Mazen | Tab reaches This week, All time and the four sort buttons, each with a 3 px green outline. Enter on Learner sorts the table. |
+| Contrast | Text is at least 4.5:1 against its background | Pass | 21 Dec | Mazen | Lowest 6.01:1 (muted text on your highlighted row); your row's name 12.86:1. |
+| JavaScript | Every interaction works | Pass | 21 Dec | Mazen | Every header sorts both ways; `aria-sort` moves to the sorted column; the status says e.g. "Sorted by learner, A to Z.". |
+| Validation | Empty and invalid values are refused, with a message beside the field | Pass | 21 Dec | Mazen | `?range=xyz` shows All time, as the contract says. |
+| Console | No errors in the browser console | Pass | 21 Dec | Mazen | No errors after loading and sorting. |
 
 ### Settings — `settings.php` (Pair C)
 
@@ -273,11 +273,17 @@ Known limit, for the report: the throttle is stored in the session, so clearing 
 |---|---|---|---|---|---|---|
 | 1 |  |  |  |  |  |  |
 
-### Course (Pair B)
+### Course (Mazen)
 
 | # | Input or action | Expected | Actual | Result | Date | Tester |
 |---|---|---|---|---|---|---|
-| 1 |  |  |  |  |  |  |
+| 1 | `course.php?id=99`, `?id=abc`, `?id=-1` and no id | 404 page | 404 for all four | Pass | 21 Dec | Mazen |
+| 2 | Course 1 as a guest | Only the first lesson open; a way to log in | Lesson 1 linked, the other 11 show the lock and "Locked"; "Log in to start" goes to `login.php?next=course.php%3Fid%3D1` | Pass | 21 Dec | Mazen |
+| 3 | Course 1 as the demo user | Progress and the next lesson | "8 of 12 lessons finished"; Continue goes to lesson 9; 8 Done, 1 Ready, 3 Locked; lessons 1–9 linked | Pass | 21 Dec | Mazen |
+| 4 | Course 2 as the demo user | Progress in that course only | "1 of 3 lessons finished"; Continue goes to lesson 14 "Arrow function return" | Pass | 21 Dec | Mazen |
+| 5 | Hide finished lessons on course 1, then press it again (JS on) | Only lessons left, then all | 4 lessons shown; chapters 1 and 2 say "Every lesson in this chapter is finished."; `aria-pressed="true"`; then all 12 again | Pass | 21 Dec | Mazen |
+| 6 | Same on course 2 (one finished lesson) | Status in correct English | "Showing 2 lessons left. 1 lesson finished and hidden." | Pass | 21 Dec | Mazen |
+| 7 | JS off | Every lesson listed, no dead button | The button has `hidden` in the HTML; course.js removes it | Pass | 21 Dec | Mazen |
 
 ### Lesson (Omar)
 
@@ -302,11 +308,18 @@ Known limit, for the report: the throttle is stored in the session, so clearing 
 | 5 | Course filter (JS on) | Shows matching courses and says how many | In progress: 2 of 5; Completed: none, "No courses match this filter."; All: 5; status "Showing 2 of 5 courses." | Pass | 21 Dec | Mazen |
 | 6 | 375 px wide | No sideways page scroll | Page 375 px; the calendar scrolls in its box and starts at today | Pass | 21 Dec | Mazen |
 
-### Leaderboard (Pair B)
+### Leaderboard (Mazen)
 
 | # | Input or action | Expected | Actual | Result | Date | Tester |
 |---|---|---|---|---|---|---|
-| 1 |  |  |  |  |  |  |
+| 1 | All time as the demo user | Everyone with XP, most first; your row marked | sara_codes 205, noor_js 165, yousef_k 115, demo 95, khalid99 60, lina_dev 60, huda_learns 40, fahad_new 10; the demo row has a "You" badge; "You are number 4 with 95 XP." | Pass | 21 Dec | Mazen |
+| 2 | This week (Monday 21 Dec) | Only XP since Monday 00:00 | "Counting lessons finished since Monday 21 December."; demo, noor_js, sara_codes; "You are number 1 with 25 XP this week." | Pass | 21 Dec | Mazen |
+| 3 | `?range=xyz` | All time | Caption "Top learners of all time"; All time marked with `aria-current="page"` | Pass | 21 Dec | Mazen |
+| 4 | This week as `fahad_new` (no XP this week) | A nudge instead of a rank | "You have no XP this week yet. Finish a lesson to join the board." | Pass | 21 Dec | Mazen |
+| 5 | This week with no completions since Monday (all moved back 60 days, then the seed re-imported) | Empty state | "Nobody has finished a lesson this week yet." and a Find a lesson button | Pass | 21 Dec | Mazen |
+| 6 | Guest | No rank; an invitation | "Create an account to earn XP and join the board." | Pass | 21 Dec | Mazen |
+| 7 | Sort by Learner, twice; by Lessons; by Rank, twice (JS on) | Rows reorder; `aria-sort` and status follow | A–Z starts with demo, Z–A with yousef_k; Lessons highest first; Rank back to sara_codes first, then reversed | Pass | 21 Dec | Mazen |
+| 8 | JS off | Table in rank order, headers as text | Headers are plain text until leaderboard.js adds the buttons | Pass | 21 Dec | Mazen |
 
 ### Settings (Pair C)
 

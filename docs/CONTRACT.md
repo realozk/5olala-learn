@@ -14,16 +14,16 @@ Stack: HTML, CSS, vanilla JavaScript (ES modules), PHP 8.1+, MySQL 8 or MariaDB 
 |---|---|---|---|---|---|
 | 1 | Home | `index.php` | `home` | Everyone | Unassigned (pair A) |
 | 2 | Catalog | `catalog.php` | `catalog` | Everyone | Unassigned (pair A) |
-| 3 | Course | `course.php?id={courseId}` | `course` | Everyone (progress shown when logged in) | Unassigned (pair B) |
+| 3 | Course | `course.php?id={courseId}` | `course` | Everyone (progress shown when logged in) | **Mazen** (was pair B) |
 | 4 | Lesson | `lesson.php?id={lessonId}` | `lesson` | Logged in | **Omar** |
 | 5 | Help | `help.php` | `help` | Everyone | **Omar** |
 | 6 | Register | `register.php` | `register` | Guests only | **Mazen** |
 | 7 | Log in | `login.php` | `login` | Guests only | **Mazen** |
 | 8 | Dashboard | `dashboard.php` | `dashboard` | Logged in | Unassigned (pair C) |
-| 9 | Leaderboard | `leaderboard.php` | `leaderboard` | Everyone | Unassigned (pair B) |
+| 9 | Leaderboard | `leaderboard.php` | `leaderboard` | Everyone | **Mazen** (was pair B) |
 | 10 | Settings | `settings.php` | `settings` | Logged in | Unassigned (pair C) |
 
-Pairs for the three unassigned members: **A** = Home + Catalog, **B** = Course + Leaderboard, **C** = Dashboard + Settings.
+Pairs for the three unassigned members: **A** = Home + Catalog, **C** = Dashboard + Settings. Pair B (Course + Leaderboard) was never staffed: both members went to pair C, so Mazen took Course and Leaderboard (v3).
 
 Shared files have one owner each. Anyone may propose a change to a shared file, but only through a pull request the owner approves.
 
@@ -505,3 +505,4 @@ return ['host' => '127.0.0.1', 'port' => 3306, 'name' => '5olala',
 
 - v1 — first version.
 - v2 (19 Dec 2026) — no hosting: Lab 8 accepts the site as a link or an archive, so we submit a zip. Section 12 rewritten; sections 2, 3 and 13 no longer mention the hosted copy.
+- v3 (21 Dec 2026) — Course and Leaderboard move from pair B to Mazen (section 2), because both remaining members were assigned to pair C.
